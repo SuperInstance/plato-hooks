@@ -6,7 +6,8 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 from typing import Callable, Optional
-from collections import defaultdict
+from collections import defaultdict, deque
+from enum import Enum
 
 class HookResult(Enum):
     SUCCESS = "success"
@@ -105,7 +106,7 @@ class HookManager:
                         continue
                 except:
                     results.append(HookExecution(hook.name, event, HookResult.CONDITION_FALSE))
-                        continue
+                    continue
             # Execute with retries
             result = self._execute_hook(hook, event, context)
             results.append(result)
@@ -227,6 +228,3 @@ class HookManager:
                 "callbacks": callbacks, "patterns": patterns,
                 "total_triggers": triggers, "failures": len(self._failures),
                 "log_entries": len(self._trigger_log)}
-
-from collections import deque
-from enum import Enum
