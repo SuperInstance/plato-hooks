@@ -1,3 +1,4 @@
+LICENSE
 README.md
 pyproject.toml
 src/plato_hooks/__init__.py
